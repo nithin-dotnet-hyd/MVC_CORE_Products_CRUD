@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Product Dashboard";
+}
+
+<h1 style="text-align:center;">Product Management</h1>
+<p style="text-align:center;">Choose an option:</p>
+
+<div style="text-align:center;margin-top:20px;">
+    <form asp-action="AddNewProduct" method="get" style="display:inline-block;margin:6px;">
+        <button type="submit">Add Product</button>
+    </form>
+
+    <form asp-action="UpdateProduct" method="get" style="display:inline-block;margin:6px;">
+        <button type="submit">Update Product</button>
+    </form>
+
+    <form asp-action="DeleteProduct" method="get" style="display:inline-block;margin:6px;">
+        <button type="submit">Delete Product</button>
+    </form>
+
+    <form asp-action="DisplayAllProducts" method="get" style="display:inline-block;margin:6px;">
+        <button type="submit">Display All Products</button>
+    </form>
+
+    <form asp-action="DisplayProductById" method="get" style="display:inline-block;margin:6px;">
+        <button type="submit">Display By ID</button>
+    </form>
+</div>

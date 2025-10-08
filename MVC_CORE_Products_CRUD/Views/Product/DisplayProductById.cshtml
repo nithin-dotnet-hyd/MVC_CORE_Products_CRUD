@@ -1,0 +1,33 @@
+﻿@model MVC_CORE_Products_CRUD.Models.Product
+
+@if (Model == null)
+{
+    <h2>Display Product - Enter ID</h2>
+
+    @if (ViewBag.Message != null)
+    {
+        <p style="color:red;">@ViewBag.Message</p>
+    }
+
+    <form asp-action="DisplayProductById" method="get">
+        <label for="id">Product ID:</label>
+        <input id="id" name="id" />
+        <button type="submit">Show</button>
+        <a asp-action="Index" style="margin-left:8px;">Cancel</a>
+    </form>
+}
+else
+{
+    <h2>Product Details</h2>
+
+    <ul>
+        <li><strong>Id:</strong> @Model.Id</li>
+        <li><strong>Name:</strong> @Model.Name</li>
+        <li><strong>Price:</strong> @Model.Price</li>
+    </ul>
+
+    <p>
+        <a asp-action="DisplayAllProducts">Back to list</a> |
+        <a asp-action="Index">Dashboard</a>
+    </p>
+}

@@ -1,0 +1,45 @@
+﻿@model MVC_CORE_Products_CRUD.Models.Product
+
+@if (Model == null)
+{
+    <h2>Update Product - Enter ID</h2>
+
+    <form asp-action="UpdateProduct" method="get">
+        <label for="id">Product ID:</label>
+        <input id="id" name="id" />
+        <button type="submit">Load</button>
+        <a asp-action="Index" style="margin-left:8px;">Cancel</a>
+    </form>
+}
+else
+{
+    <h2>Edit Product</h2>
+
+    <form asp-action="UpdateProduct" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+
+        <div>
+            <label for="Name">Name</label><br />
+            <input id="Name" name="Name" asp-for="Name" />
+            <div style="color:red"><span asp-validation-for="Name"></span></div>
+        </div>
+
+        <div style="margin-top:8px;">
+            <label for="Price">Price</label><br />
+            <input id="Price" name="Price" asp-for="Price" />
+            <div style="color:red"><span asp-validation-for="Price"></span></div>
+        </div>
+
+        <div style="margin-top:10px;">
+            <button type="submit">Update</button>
+            <a asp-action="DisplayAllProducts" style="margin-left:8px;">Back to list</a>
+        </div>
+    </form>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+}

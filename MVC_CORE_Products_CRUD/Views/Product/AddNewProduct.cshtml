@@ -1,0 +1,30 @@
+﻿@model MVC_CORE_Products_CRUD.Models.Product
+
+<h2>Add Product</h2>
+
+<form asp-action="AddNewProduct" method="post">
+    @Html.AntiForgeryToken()
+
+    <div>
+        <label for="Name">Name</label><br />
+        <input id="Name" name="Name" asp-for="Name" />
+        <div style="color:red"><span asp-validation-for="Name"></span></div>
+    </div>
+
+    <div style="margin-top:8px;">
+        <label for="Price">Price</label><br />
+        <input id="Price" name="Price" asp-for="Price" />
+        <div style="color:red"><span asp-validation-for="Price"></span></div>
+    </div>
+
+    <div style="margin-top:10px;">
+        <button type="submit">Save</button>
+        <a asp-action="Index" style="margin-left:10px;">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
